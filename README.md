@@ -1,21 +1,72 @@
-# 🎓 End-to-End Scholarship Eligibility Predictor
+# Scholarship Eligibility Predictor
 
-An end-to-end machine learning project and web application built to predict student scholarship eligibility (Classification) and calculate expected scholarship funding percentage (Regression) based on academic performance and extracurricular engagement.
+A machine learning web application that predicts scholarship eligibility and estimates the expected scholarship funding percentage from academic and extracurricular data.
 
----
+## Overview
 
-## 🚀 Features
+The project uses two machine learning models to address separate prediction tasks:
 
-* **Dual-Model Architecture:**
-  * **Classification:** Uses `RandomForestClassifier` to predict binary/categorical scholarship award status[cite: 10].
-  * **Regression:** Uses `GradientBoostingRegressor` to estimate expected scholarship funding percentages[cite: 10].
-* **Feature Engineering Pipeline:** Incorporates feature scaling via `StandardScaler` and target encoding via `LabelEncoder`[cite: 10].
-* **Interactive Flask Web App:** Custom Bootstrap-styled interface allowing users to input student metrics and receive real-time inference.
+* **Classification:** Predicts whether a student is eligible for a scholarship.
+* **Regression:** Estimates the expected scholarship funding percentage.
 
----
+The trained models are integrated into a Flask web application where users can enter student information and receive predictions through a simple web interface.
 
-## 🛠️ Tech Stack
+## Machine Learning Pipeline
 
-* **Machine Learning & Data Processing:** Python, Pandas, NumPy, Scikit-learn, Joblib[cite: 10, 11]
-* **Web Framework:** Flask[cite: 11]
-* **Frontend:** HTML5, CSS3, Bootstrap 5[cite: 11]
+The workflow includes:
+
+1. Data preprocessing and feature preparation
+2. Categorical variable encoding using `LabelEncoder`
+3. Feature scaling using `StandardScaler`
+4. Model training and evaluation
+5. Model serialization using `Joblib`
+6. Integration of trained models with Flask
+
+### Models
+
+**Scholarship Eligibility — Classification**
+
+* Algorithm: `RandomForestClassifier`
+* Output: Scholarship eligibility / award status
+
+**Funding Percentage — Regression**
+
+* Algorithm: `GradientBoostingRegressor`
+* Output: Estimated scholarship funding percentage
+
+## Web Application
+
+The Flask application provides an interface for entering student metrics and displaying the model predictions.
+
+The frontend was developed using HTML, CSS, and Bootstrap 5.
+
+## Tech Stack
+
+* **Python**
+* **Pandas**
+* **NumPy**
+* **Scikit-learn**
+* **Joblib**
+* **Flask**
+* **HTML5**
+* **CSS3**
+* **Bootstrap 5**
+
+## Project Structure
+
+```text
+├── app.py
+├── model/
+│   ├── classification_model.pkl
+│   ├── regression_model.pkl
+│   └── preprocessing files
+├── templates/
+│   └── index.html
+├── static/
+│   └── css/
+└── README.md
+```
+
+## Purpose
+
+This project demonstrates an end-to-end machine learning workflow, from data preprocessing and model development to deploying predictions through a web application.
